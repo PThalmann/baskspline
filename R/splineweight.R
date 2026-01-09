@@ -13,7 +13,7 @@
 #'
 #' @details \code{weights_spline} calculates the weights based on monotonic
 #' splines. First, an interpolating spline is defined by the user, identical
-#' to the interpolating splines available in \code{\link{splinefun}}.
+#' to the interpolating splines available in \code{\link{stats::splinefun}}.
 #' As such, more than two knots have to be specified via the arguments
 #' \code{weightknots} and \code{diffknots}, which have to be vectors of
 #' matching lengths. Values of corresponding positions within the vectors
@@ -22,7 +22,7 @@
 #' difference in response rates for binary outcomes and applying the
 #' interpolating spline.
 #'
-#' The \code{clamplim} argument determined specific lower and upper bounds,
+#' The \code{clamplim} argument determines specific lower and upper bounds,
 #' respectively. If a method for interpolation results in values outside these
 #' bounds, they will be set to the given bound. The default is a lower bound
 #' of 0 and an upper bound of 1.
@@ -78,8 +78,8 @@ methods::setGeneric("weights_spline",
 methods::setMethod("weights_spline", "OneStageBasket",
           function(design,
                    n,
-                   diffknots = c(1,0.5,0),
-                   weightknots = c(0,0,1),
+                   diffknots,
+                   weightknots,
                    splinemethod = "monoH.FC",
                    clamplim = c(0,1),
                    ...) {
